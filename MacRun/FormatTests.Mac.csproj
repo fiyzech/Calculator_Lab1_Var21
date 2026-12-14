@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Допоміжний проєкт ДЛЯ ЗАПУСКУ ТЕСТІВ НА macOS через звичайний .NET SDK.
+       У здачу йде рішення Calculator_Exam_CommandProject.sln (Visual Studio + SQL Server);
+       цей проєкт лише дозволяє переконатися, що тести методу Format проходять на Mac.
+       Тут використовуються inline-тести (без БД) — вони покривають усі гілки Format. -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.6.4" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.6.4" />
+    <!-- Збір покриття коду на macOS/.NET -->
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+  </ItemGroup>
+
+  <!-- Компілюємо ті самі вихідні файли, що й у Windows-проєктах -->
+  <ItemGroup>
+    <Compile Include="..\ErrorLibrary\ErrorsExpression.cs"        Link="src\ErrorsExpression.cs" />
+    <Compile Include="..\CalcClassBr\CalcClass.cs"                Link="src\CalcClass.cs" />
+    <Compile Include="..\AnalizerClassLibrary\AnalaizerClass.cs"  Link="src\AnalaizerClass.cs" />
+    <Compile Include="..\FormatTests\FormatInlineTests.cs"        Link="tests\FormatInlineTests.cs" />
+  </ItemGroup>
+
+</Project>
